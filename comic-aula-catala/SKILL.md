@@ -69,7 +69,7 @@ regenerar la imatge i a pagar-ne una altra.
 
 5b. **Verificar la holgura amb números, no a ull**:
    `python3 scripts/check_clearance.py vinyeta.png spec.json` monta tres vegades
-   (amb text, sense text i el globus buit sobre un **lienzo pla**) i mesura la
+   (amb text, sense text i el globus buit sobre un **llenç pla**) i mesura la
    distància mínima de cada lletra al traç. A ull, un text a 8 px del bord «sembla
    bé»; el número no enganya. El mínim ha de superar ~0,8 × `pad`; si no, la caixa
    és petita per a aquest text.
@@ -127,7 +127,7 @@ Totes dues necessiten `pillow`, `numpy` i `scipy` (venv propi si falten).
 
 **`scripts/check_clearance.py` — la viñeta real.** Munta tres vegades: amb text
 i sense sobre la viñeta (per aïllar la tinta de la lletra) i el globus buit sobre
-un **lienzo pla gris** (d'on surt el traç). Dona el marge mínim de cada globo.
+un **llenç pla gris** (d'on surt el traç). Dona el marge mínim de cada globo.
 És l'eina per a un muntatge concret:
 
 ```
@@ -158,7 +158,7 @@ Per què dues: sobre una viñeta real la tinta del dibuix es fon amb el contorn 
 globo i el mètode de components connexes («la major és el contorn») deixa de
 valer. Per això `check_margins` només mesura les seves làmines sintètiques, i la
 viñeta real es mesura amb `check_clearance`, que fa **tres** renders: amb text,
-sense text i el globo buit sobre un **lienzo plano gris** —d'aquest últim surt el
+sense text i el globo buit sobre un **llenç pla gris** —d'aquest últim surt el
 trazo, no de comparar amb la viñeta, que era el que donava 0,0 px.
 
 ## Errors ja comesos
