@@ -68,10 +68,11 @@ regenerar la imatge i a pagar-ne una altra.
    DejaVu Sans Bold. No posis rutes absolutes d'una altra màquina al `spec`.
 
 5b. **Verificar la holgura amb números, no a ull**:
-   `python3 scripts/check_clearance.py vinyeta.png spec.json` renderitza dues
-   vegades (amb text i sense), aïlla la tinta del text i mesura la distància mínima
-   al contorn. A ull, un text a 8 px del bord «sembla bé»; el número no enganya.
-   El mínim ha de superar ~0,8 × `pad`; si no, la caixa és petita per a aquest text.
+   `python3 scripts/check_clearance.py vinyeta.png spec.json` monta tres vegades
+   (amb text, sense text i el globus buit sobre un **lienzo pla**) i mesura la
+   distància mínima de cada lletra al traç. A ull, un text a 8 px del bord «sembla
+   bé»; el número no enganya. El mínim ha de superar ~0,8 × `pad`; si no, la caixa
+   és petita per a aquest text.
 6. **Muntatge de pàgina** a 300 dpi, A4 210 × 297 mm, marges de 15 mm. Un quart de
    pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
    no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
@@ -111,12 +112,22 @@ amb el commit i una línia literal del fitxer. El zip només si l'altre agent no
 xarxa cap a GitHub, i llavors l'usuari l'ha d'**adjuntar o reenviar**: «copiar» un
 fitxer al Telegram copia el nom, no el fitxer.
 
+**Una sola font de veritat.** S'edita sempre la còpia de la skill i es copia cap al
+repo; mai al revés. Copiar del repo a la skill després d'haver arreglat el repo
+reverteix l'arreglo sense queixar-se (el fitxer «antic» sobreescriu el bo).
+
+**Els números es discuteixen amb l'eina a la mà.** Si l'altre agent i tu mesureu el
+mateix amb mètodes diferents, sortiran xifres diferents i es perdrà la sessió en
+reconciliar-les: deixa el script de mesura al repo, que tots dos executin el
+mateix, i compara commit + recuento de píxels abans de tornar a mesurar.
+
 ## Mesurar el resultat (dues eines)
 
 Totes dues necessiten `pillow`, `numpy` i `scipy` (venv propi si falten).
 
-**`scripts/check_clearance.py` — la viñeta real.** Munta dues vegades (amb text i
-sense), compara amb la viñeta original i dona el marge mínim de cada globo.
+**`scripts/check_clearance.py` — la viñeta real.** Munta tres vegades: amb text
+i sense sobre la viñeta (per aïllar la tinta de la lletra) i el globus buit sobre
+un **lienzo pla gris** (d'on surt el traç). Dona el marge mínim de cada globo.
 És l'eina per a un muntatge concret:
 
 ```
@@ -145,8 +156,10 @@ skill, a `fonts/`.
 
 Per què dues: sobre una viñeta real la tinta del dibuix es fon amb el contorn del
 globo i el mètode de components connexes («la major és el contorn») deixa de
-valer. Per això `check_margins` només mesura les seves làmines sintètiques i la
-viñeta real es mesura amb el doble render.
+valer. Per això `check_margins` només mesura les seves làmines sintètiques, i la
+viñeta real es mesura amb `check_clearance`, que fa **tres** renders: amb text,
+sense text i el globo buit sobre un **lienzo plano gris** —d'aquest últim surt el
+trazo, no de comparar amb la viñeta, que era el que donava 0,0 px.
 
 ## Errors ja comesos
 
@@ -161,11 +174,16 @@ viñeta real es mesura amb el doble render.
   `check_clearance.py`.
 - Si el text surt molt petit, la culpa és de la caixa, no del relleno: engrandir
   la bafarada abans de tocar el `pad` (28 px per defecte).
-- **Mesurar amb la mateixa màscara que es valida és circular**: si el contorn es
-  treu d'un llindar d'óscurs de la imatge muntada, la tinta de les lletres compta
-  com a contorn i la distància surt 0 px amb tota la raó. El contorn s'ha de treure
-  del render **sense text** (diferència amb la viñeta original) i la tinta, de la
-  diferència entre els dos renders.
+- **El contorn no es treu de la viñeta**: el relleno blanc del globus i el fons
+  real el contaminen (un cel clar dona un número, un bosc fosc un altre, i si la
+  làmina ja porta globus, el fantasma del vell compta com a contorn i la distància
+  surt 0 px). El traç s'ha de treure de muntar el globus buit sobre un **lienzo
+  pla**; la viñeta només serveix per aïllar la tinta de la lletra.
+- **La font canvia les xifres sense avisar**: si `comic_panel.py` no troba la
+  Comic Neue i cau a DejaVu, els talls de línia canvien i el marge també (69,8 vs
+  53,6 px al mateix cas). Els scripts de mesura fixen la font del paquet i
+  reenvien el stderr; el recompte de píxels de lletra (2.121 vs 4.153) delata quina
+  s'ha fet servir.
 - **Citar a la guia un script que no existeix**: en reescriure una skill, comprova
   que cada ruta esmentada (`scripts/x.py`) existeix i s'ha executat almenys una
   vegada; si no, la guia descriu una eina imaginària.
