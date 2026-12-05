@@ -44,7 +44,8 @@ plantillas híbridas que no sirven para ninguna de las dos.
    `outline`), estructura por página (caracteres + imágenes) y tipografía con
    `pdfplumber`, con la receta de medición que describe la skill `pdf` (referencia
    `layout-measurement`). Cuerpos, márgenes y columnas se citan **en puntos,
-   medidos**, nunca estimados.
+   medidos**, nunca estimados. Entorno listo: **`/opt/data/venvs/pdf/bin/python`**
+   (pypdf, pdfplumber, pypdfium2); el python del sistema no los trae.
 3. **Mapear el esqueleto** en una tabla: página → contenido → función. Portada,
    guardas, índice, cuerpo, conclusiones, referencias, créditos, contraportada.
 4. **Extraer la jerarquía de epígrafes** tal como aparece (`1.` → `A)` → `a)` →
@@ -68,8 +69,11 @@ plantillas híbridas que no sirven para ninguna de las dos.
   navegable (defecto del entregable).
 - **Referencias por bloques** (bibliografía, artículos, jurisprudencia,
   resoluciones, webs), cada uno con su criterio de orden y su formato de cita.
+- **Depósito legal: solo en publicaciones editoriales.** En trabajos académicos
+  (TFG, TFM, tesis) **no se tramita**; lo que hay es depósito en el repositorio
+  institucional y eso lo fija la universidad.
 - **Un crédito por oficio**: ilustración, narración, actividades, diseño,
-  impresión; y depósito legal, ciudad, año y licencia.
+  impresión; y, en publicaciones editoriales, depósito legal, ciudad, año y licencia.
 - **Qué falta**: metadatos con nombre real, licencia declarada, marcadores.
 
 ## Pitfalls
@@ -83,6 +87,16 @@ plantillas híbridas que no sirven para ninguna de las dos.
   renderiza la página y mírala.
 - **Dar por buena la primera versión de un estudio** cuando aún faltan obras de la
   misma categoría: una sola obra da el esqueleto, dos dan las variaciones.
+
+## Dónde publicar
+
+`gh` ya está autenticado como **aph59** (scope `repo`): basta
+`gh repo create <nombre> --public --source=. --remote=origin --push`. Repos de
+esta línea: `comic-aula-catala`, `parlem-tu-i-jo-anatomia`,
+`textos-academicos-anatomia` y `skills-taller` (las cuatro skills para el taller).
+
+Nunca subir a un repo público PDFs de terceros ni trabajos depositados por una
+universidad: se enlazan, no se copian.
 
 ## Dónde está cada categoría
 
