@@ -63,6 +63,10 @@ regenerar la imatge i a pagar-ne una altra.
    "tail": [[x,y],[x,y],[punta]], "text": "…", "shape": "round"|"cloud"}]}`.
    Sense `text` deixa la bafarada buida (fitxa de l'alumne).
 
+   La font es resol sola: si la ruta del `spec` o `$COMIC_FONT` no existeixen,
+   avisa i cau a la Comic Neue de la carpeta de la skill i, si no hi és, a
+   DejaVu Sans Bold. No posis rutes absolutes d'una altra màquina al `spec`.
+
 5b. **Verificar la holgura amb números, no a ull**:
    `python3 scripts/check_clearance.py vinyeta.png spec.json` renderitza dues
    vegades (amb text i sense), aïlla la tinta del text i mesura la distància mínima
@@ -133,6 +137,12 @@ python3 scripts/check_margins.py [ruta/comic_panel.py]
 Xifres de referència amb Comic Neue: redondo 485×220 ≈ 49 px · 505×275 ≈ 49 ·
 585×315 ≈ 51 · nube 485×220 ≈ 70 · nube 350×170 ≈ 38.
 
+I amb `check_clearance`, mateix cas de nube 485×220: **69,8 px** de mínim i 94,0
+de mediana amb Comic Neue. Amb DejaVu (quan la font no es troba) dona 53,6 i 90,0,
+i el recompte de píxels de lletra passa de 2.121 a 4.153: aquest número delata
+quina font s'ha fet servir encara que ningú ho digui. La font viatja dins de la
+skill, a `fonts/`.
+
 Per què dues: sobre una viñeta real la tinta del dibuix es fon amb el contorn del
 globo i el mètode de components connexes («la major és el contorn») deixa de
 valer. Per això `check_margins` només mesura les seves làmines sintètiques i la
@@ -151,4 +161,12 @@ viñeta real es mesura amb el doble render.
   `check_clearance.py`.
 - Si el text surt molt petit, la culpa és de la caixa, no del relleno: engrandir
   la bafarada abans de tocar el `pad` (28 px per defecte).
+- **Mesurar amb la mateixa màscara que es valida és circular**: si el contorn es
+  treu d'un llindar d'óscurs de la imatge muntada, la tinta de les lletres compta
+  com a contorn i la distància surt 0 px amb tota la raó. El contorn s'ha de treure
+  del render **sense text** (diferència amb la viñeta original) i la tinta, de la
+  diferència entre els dos renders.
+- **Citar a la guia un script que no existeix**: en reescriure una skill, comprova
+  que cada ruta esmentada (`scripts/x.py`) existeix i s'ha executat almenys una
+  vegada; si no, la guia descriu una eina imaginària.
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.

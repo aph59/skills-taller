@@ -43,6 +43,8 @@ def render(script, base, spec, out):
                            capture_output=True, text=True)
         if r.returncode != 0:
             raise SystemExit(r.stderr.strip() or "fallo al montar")
+        if r.stderr.strip():
+            print(r.stderr.strip(), file=sys.stderr)
     finally:
         os.unlink(spec_path)
 
@@ -54,6 +56,17 @@ def main():
     script = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "comic_panel.py")
 
     spec = json.load(open(spec_path, encoding="utf-8"))
+    # Fijar la fuente del paquete: si se ejecuta desde otra carpeta, la ruta
+    # relativa del spec no existe y caería a DejaVu sin avisar, dando otras cifras.
+    propia = os.path.normpath(os.path.join(HERE, "..", "fonts", "ComicNeue-Bold.ttf"))
+    dada = spec.get("font")
+    if os.path.exists(propia):
+        if not dada:
+            spec["font"] = propia
+        else:
+            en_skill = os.path.normpath(os.path.join(HERE, "..", dada))
+            if not (os.path.exists(dada) or os.path.exists(en_skill)):
+                spec["font"] = propia
     con_texto = json.loads(json.dumps(spec))
     sin_texto = json.loads(json.dumps(spec))
     for b in sin_texto["bubbles"]:
