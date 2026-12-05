@@ -44,8 +44,11 @@ plantillas híbridas que no sirven para ninguna de las dos.
    `outline`), estructura por página (caracteres + imágenes) y tipografía con
    `pdfplumber`, con la receta de medición que describe la skill `pdf` (referencia
    `layout-measurement`). Cuerpos, márgenes y columnas se citan **en puntos,
-   medidos**, nunca estimados. Entorno listo: **`/opt/data/venvs/pdf/bin/python`**
-   (pypdf, pdfplumber, pypdfium2); el python del sistema no los trae.
+   medidos**, nunca estimados. Comprueba antes con `python3 -c "import pypdf,
+   pdfplumber, pypdfium2"`: si falta alguno, crea un venv propio (`uv venv
+   ~/venvs/pdf && uv pip install pypdf pdfplumber pypdfium2`) y usa ese
+   intérprete. **No escribas rutas absolutas de otra máquina**: en el agente de
+   Hostinger es `/opt/data/venvs/pdf`, en el taller en la nube no existe.
 3. **Mapear el esqueleto** en una tabla: página → contenido → función. Portada,
    guardas, índice, cuerpo, conclusiones, referencias, créditos, contraportada.
 4. **Extraer la jerarquía de epígrafes** tal como aparece (`1.` → `A)` → `a)` →
