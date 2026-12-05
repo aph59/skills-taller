@@ -1,7 +1,7 @@
 ---
 name: comic-aula-catala
 description: "Use when creant un còmic per a classe a partir d'un relat."
-version: 1.2.0
+version: 1.3.0
 author: Hermes + Angel Pons
 license: MIT
 platforms: [linux]
@@ -33,6 +33,15 @@ que escrigui res. No coneix l'ortografia (perd accents, trenca la ela geminada,
 inventa paraules) i el text queda enganxat als píxels: corregir una coma obliga a
 regenerar la imatge i a pagar-ne una altra.
 
+## Enquadrament: el cos sencer, sempre
+
+**Cap personatge no es talla.** A la vinyeta es veu de la cabeza als peus, amb els peus dins del marc i sense tocar les vores. Tallar a mig cos, a la cuixa o pels turmells no es llegeix com una tria de pla: es llegeix com un muntatge descuidat. I a l'aula l'alumne mira el cos sencer per entendre què fa el personatge: el gest dels braços i la postura expliquen més que la cara.
+
+- Al prompt, en anglès: «full body, whole bodies visible from head to feet, feet on the ground, nothing cropped at the edges».
+- Composició: les figures a la meitat inferior, el terç superior lliure per a les bafarades. Si les bafarades tapen les cames, la composició està malament; no és excusa per retallar.
+- Un personatge pot estar assegut, ajupit o estirat, però sencer dins del marc.
+- Conseqüència de mida: a un quart de pàgina (105 × 74 mm) amb dos personatges, els cossos sencers fan uns 35–40 mm i la cara queda petita. Es guanya el gest i es perd l'expressió. Si l'acudit depèn de la cara, es fa la vinyeta més gran (mig pàgina) o es canvia el moment; el que no es fa és retallar el cos.
+
 ## Flux
 
 1. **Tria el fragment**: 2–3 frases, una acció visible, com a molt dos personatges.
@@ -43,10 +52,12 @@ regenerar la imatge i a pagar-ne una altra.
    pla no cal imatge de referència.
 4. **Una imatge per vinyeta** (`image_generate`, aspecte `landscape`, 1536 × 1024).
    El prompt, en anglès: estil pla, contorn gruixut, colors vius; **no text, no
-   letters, no speech balloons, no captions**; espai buit a dalt a l'esquerra i a
-   la dreta per a les bafarades; res important a les vores (el muntatge retalla).
+   letters, no speech balloons, no captions**; **cossos sencers de cap a peus**;
+   espai buit a dalt a l'esquerra i a la dreta per a les bafarades; res important
+   a les vores (el muntatge retalla).
 4b. **Mirar la imatge abans de muntar-la** (`vision_analyze`): cap lletra ni globus
-   dibuixat, cares lliures, espai buit on aniran les bafarades. Una lletra intrusa no
+   dibuixat, cares lliures, **els dos peus dins del marc i cap personatge tocant
+   la vora**, espai buit on aniran les bafarades. Una lletra intrusa no
    s'esborra: es torna a generar o es tapa en la composició. Mirar-la costa zero;
    descobrir-ho després d'haver muntat la pàgina, una imatge.
 5. **Bafarades amb `scripts/comic_panel.py`** (al repo). Text real amb Comic Neue
@@ -77,6 +88,11 @@ regenerar la imatge i a pagar-ne una altra.
    pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
    no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
    mentre no hi hagi més vinyetes.
+
+   Es fa amb `scripts/mount_page.py vinyeta.png pagina.png`: posa la vinyeta a dalt a
+   l'esquerra, la retalla al centre si cal i marca amb punts la segona fila i la
+   segona columna; `--sin-guias` les treu. Escriu el PNG a 300 dpi i el PDF de la
+   mateixa pàgina.
 7. **Lliurables**: PNG de cada vinyeta, PNG/PDF de la pàgina, el text del còmic en
    document a part (transcripció → vocabulari → expressions figurades) i, sense
    cost, la versió amb bafarades buides i la fitxa de l'alumne.
@@ -123,7 +139,9 @@ mateix, i compara commit + recuento de píxels abans de tornar a mesurar.
 
 ## Mesurar el resultat (dues eines)
 
-Totes dues necessiten `pillow`, `numpy` i `scipy` (venv propi si falten).
+Totes dues necessiten `pillow`, `numpy` i `scipy` (venv propi si falten). En aquesta
+màquina els porta `/opt/data/venvs/pdf/bin/python`; el `python3` del sistema no té
+numpy i el script peta amb `ModuleNotFoundError` abans de mesurar res.
 
 **`scripts/check_clearance.py` — la viñeta real.** Munta tres vegades: amb text
 i sense sobre la viñeta (per aïllar la tinta de la lletra) i el globus buit sobre
@@ -163,6 +181,14 @@ trazo, no de comparar amb la viñeta, que era el que donava 0,0 px.
 
 ## Errors ja comesos
 
+- **Retallar les cames** per fer lloc a les bafarades, o encarregar un pla de mig cos
+  sense dir-ho. Va passar a la prova del pi: el Grobic sortia tallat a les cuixes i
+  l'hada mitja fora del marc per la dreta. Regla nova: cos sencer, sempre.
+- **Deixar un personatge tocant la vora**: el muntatge retalla uns 40 px pels costats
+  i se'n menja un tros.
+- **Confondre una imatge tova amb un pla massa tancat**: a la prova del pi el traç
+  era net a 100 %; el que sobrava era el primer pla. Abans de culpar el model, mirar
+  un retall a 100 % i comprovar l'enquadrament.
 - Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
 - Dibuixar la cua com un triangle amb contorn: la línia travessa la bafarada.
 - **Bafarada de núvol**: amb els bonys sols no tanca i el contorn es cola per dins.
@@ -188,3 +214,15 @@ trazo, no de comparar amb la viñeta, que era el que donava 0,0 px.
   que cada ruta esmentada (`scripts/x.py`) existeix i s'ha executat almenys una
   vegada; si no, la guia descriu una eina imaginària.
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
+- Demanar un pla de detall quan el que ha de quedar clar és el que fan els personatges: a un quart de pàgina, cos sencer i figures una mica més petites llegeixen millor que dos caps grossos.
+- **Bafarada enganxada a la vora**: el contorn queda tallat pel marc de la vinyeta i
+  sembla un error de retall. Deixa 15–20 px entre el globus i la vora; si no hi cap,
+  baixa el globus o estrènya'l, però no el deixis tocant el marc.
+- **Bafarada a sobre de l'objecte del gag**: el número de `check_clearance` no ho
+  detecta, perquè mesura la lletra contra el contorn del seu propi globus, no la
+  composició. Que la pinya a l'aire quedi tapada o tallada pel globus només es veu
+  mirant la viñeta sencera després de muntar-la; mira-la sempre, i mou el globus
+  abans de tocar la mida de la lletra.
+- **Buscar el relat només a la carpeta d'història**: allà només hi ha els correus
+  rebuts. Si l'usuari l'ha enviat com a document, el text és a
+  `/opt/data/cache/documents`; busca'l allà abans de dir que no el trobes.
