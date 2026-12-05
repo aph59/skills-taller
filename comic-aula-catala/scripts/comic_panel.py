@@ -75,20 +75,32 @@ def bubble(img, box, text, font, tail, pad=28, stroke=7,
     mask = Image.new("L", img.size, 0)
     md = ImageDraw.Draw(mask)
     x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+    inset = 0
 
     if shape == "cloud":
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
-        for i in range(11):
-            angle = 2 * math.pi * i / 11
-            px = cx + rx * math.cos(angle) * 0.72
-            py = cy + ry * math.sin(angle) * 0.72
-            r = min(rx, ry) * 0.34
+        # Núcleo sólido + bultos en el borde. Con los bultos solos, la forma no
+        # cierra y el contorno se cuela entre los círculos.
+        r = min(rx, ry) * 0.30
+        md.ellipse((cx - rx * 0.95, cy - ry * 0.95,
+                    cx + rx * 0.95, cy + ry * 0.95), fill=255)
+        for i in range(12):
+            angle = 2 * math.pi * i / 12
+            px = cx + rx * math.cos(angle) * 0.95
+            py = cy + ry * math.sin(angle) * 0.95
             md.ellipse((px - r, py - r, px + r, py + r), fill=255)
+        inset = int(r)
     else:
         md.rounded_rectangle(box, radius=(y1 - y0) // 2, fill=255)
 
-    md.polygon([tuple(tail[0]), tuple(tail[1]), tuple(tail[2])], fill=255)
+    # La base de la cola se hunde hacia el centro: si queda justo en el borde
+    # curvo, asoma una arista que el contorno marca como una raya.
+    k = 0.18
+    b1, b2, tip = tail
+    base = [(b1[0] + (cx - b1[0]) * k, b1[1] + (cy - b1[1]) * k),
+            (b2[0] + (cx - b2[0]) * k, b2[1] + (cy - b2[1]) * k)]
+    md.polygon([tuple(base[0]), tuple(base[1]), tuple(tip)], fill=255)
     outer = mask.filter(ImageFilter.MaxFilter(stroke * 2 + 1))
     img.paste(Image.new("RGB", img.size, ink), (0, 0), outer)
     img.paste(Image.new("RGB", img.size, fill), (0, 0), mask)
@@ -97,7 +109,7 @@ def bubble(img, box, text, font, tail, pad=28, stroke=7,
         return
 
     d = ImageDraw.Draw(img)
-    lines = wrap(d, text, font, (x1 - x0) - 2 * pad)
+    lines = wrap(d, text, font, (x1 - x0) - 2 * pad - 2 * inset)
     asc, desc = font.getmetrics()
     line_h = asc + desc + 4
     y = y0 + ((y1 - y0) - line_h * len(lines)) // 2

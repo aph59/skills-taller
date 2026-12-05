@@ -92,5 +92,6 @@ la guia a les skills de l'agent.
 
 - Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
 - Dibuixar la cua com un triangle amb contorn: la línia travessa la bafarada.
+- **Bafarada de núvol**: amb els bultos sols no tanca i el contorn es cola per dins. Cal un **núcleo sòlid** i els bultos al voltant (ja resolt a l'script).
 - Bafarada petita per escriure-hi a mà: cal fer-la més gran que la de text.
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
