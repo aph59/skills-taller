@@ -62,6 +62,12 @@ regenerar la imatge i a pagar-ne una altra.
    `spec.json`: `{"size": 44, "bubbles": [{"box": [x0,y0,x1,y1],
    "tail": [[x,y],[x,y],[punta]], "text": "…", "shape": "round"|"cloud"}]}`.
    Sense `text` deixa la bafarada buida (fitxa de l'alumne).
+
+5b. **Verificar la holgura amb números, no a ull**:
+   `python3 scripts/check_clearance.py vinyeta.png spec.json` renderitza dues
+   vegades (amb text i sense), aïlla la tinta del text i mesura la distància mínima
+   al contorn. A ull, un text a 8 px del bord «sembla bé»; el número no enganya.
+   El mínim ha de superar ~0,8 × `pad`; si no, la caixa és petita per a aquest text.
 6. **Muntatge de pàgina** a 300 dpi, A4 210 × 297 mm, marges de 15 mm. Un quart de
    pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
    no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
@@ -101,6 +107,21 @@ amb el commit i una línia literal del fitxer. El zip només si l'altre agent no
 xarxa cap a GitHub, i llavors l'usuari l'ha d'**adjuntar o reenviar**: «copiar» un
 fitxer al Telegram copia el nom, no el fitxer.
 
+## Mesurar el resultat (`check_margins.py`)
+
+A `scripts/check_margins.py`. Genera cinc casos de referència, munta les
+bafarades i mesura el **marge mínim real** entre la lletra i el contorn (px).
+Depèn de `pillow`, `numpy` i `scipy`: si falten, venv propi.
+
+```
+python3 scripts/check_margins.py [ruta/comic_panel.py]
+```
+
+Xifres de referència amb Comic Neue: redondo 485×220 ≈ 49 px · 505×275 ≈ 49 ·
+585×315 ≈ 51 · nube 485×220 ≈ 70 · nube 350×170 ≈ 38. Si no quadren, mirar la
+font que anuncia la capçalera: amb DejaVu els talls de línia canvien i amb ells
+el cos elegit.
+
 ## Errors ja comesos
 
 - Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
@@ -108,6 +129,10 @@ fitxer al Telegram copia el nom, no el fitxer.
 - **Bafarada de núvol**: amb els bonys sols no tanca i el contorn es cola per dins.
   Cal un **nucli sòlid** i els bonys al voltant (ja resolt a l'script).
 - Bafarada petita per escriure-hi a mà: cal fer-la més gran que la de text.
+- Ajustar el text «a ojo»: el bloc rectangular contra la forma no serveix de res,
+  perquè la curva dels casquets estreba les línies extremes. Es comprova línia per
+  línia contra la forma erosionada `pad` px (ja a l'script) i es remata amb
+  `check_clearance.py`.
 - Si el text surt molt petit, la culpa és de la caixa, no del relleno: engrandir
   la bafarada abans de tocar el `pad` (28 px per defecte).
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
