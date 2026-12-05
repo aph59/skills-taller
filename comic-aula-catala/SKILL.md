@@ -1,0 +1,96 @@
+---
+name: comic-aula-catala
+description: "Use when creant un còmic per a classe a partir d'un relat."
+version: 1.2.0
+author: Hermes + Angel Pons
+license: MIT
+platforms: [linux]
+metadata:
+  hermes:
+    tags: [comic, catala, aula, imatge, vocabulari]
+    related_skills: [clase-espanol-cero, grup-conversa-catala, rusc-conversa-catala, pdf-catala-textes]
+---
+
+# Còmic per a l'aula
+
+Convertir un relat breu en una vinyeta o una pàgina de còmic per a alumnes
+(català A2–B1, nens de reforç escolar, adults que no dominen la llengua).
+Objectiu: clar, llegible, barat de fer.
+
+Repo d'origen i exemples: <https://github.com/aph59/comic-aula-catala>
+
+## When to Use
+
+- L'usuari demana un còmic, una vinyeta o una historieta per a classe.
+- Cal il·lustrar un fragment de relat amb text dins de la imatge.
+- Cal una versió amb bafarades buides perquè els alumnes escriguin diàlegs.
+- Cal convertir un còmic aliè (PDF) en text net per a material didàctic.
+
+## Regla que governa tot el procés
+
+**La IA dibuixa; el text el posa un script.** Mai no es demana al model d'imatge
+que escrigui res. No coneix l'ortografia (perd accents, trenca la ela geminada,
+inventa paraules) i el text queda enganxat als píxels: corregir una coma obliga a
+regenerar la imatge i a pagar-ne una altra.
+
+## Flux
+
+1. **Tria el fragment**: 2–3 frases, una acció visible, com a molt dos personatges.
+   No cal començar pel principi del relat.
+2. **Guió en text** abans de dibuixar: escena, qui parla, qui pensa, text exacte de
+   cada bafarada. S'aprova aquí, que és gratis.
+3. **Fitxa de personatges**: 3–4 trets distintius repetits a cada prompt. Amb dibuix
+   pla no cal imatge de referència.
+4. **Una imatge per vinyeta** (`image_generate`, aspecte `landscape`, 1536 × 1024).
+   El prompt, en anglès: estil pla, contorn gruixut, colors vius; **no text, no
+   letters, no speech balloons, no captions**; espai buit a dalt a l'esquerra i a
+   la dreta per a les bafarades; res important a les vores (el muntatge retalla).
+4b. **Mirar la imatge abans de muntar-la** (`vision_analyze`): cap lletra ni globus
+   dibuixat, cares lliures, espai buit on aniran les bafarades. Una lletra intrusa no
+   s'esborra: es torna a generar o es tapa en la composició. Mirar-la costa zero;
+   descobrir-ho després d'haver muntat la pàgina, una imatge.
+5. **Bafarades amb `scripts/comic_panel.py`** (al repo). Text real amb Comic Neue
+   Bold; bafarada i cua pintades com una sola forma amb màscara.
+6. **Muntatge de pàgina** a 300 dpi, A4 210 × 297 mm, marges de 15 mm. Un quart de
+   pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
+   no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
+   mentre no hi hagi més vinyetes.
+7. **Lliurables**: PNG de cada vinyeta, PNG/PDF de la pàgina, el text del còmic en
+   document a part (transcripció → vocabulari → expressions figurades) i, sense
+   cost, la versió amb bafarades buides i la fitxa de l'alumne.
+
+## Ordre de lectura (el que la IA no sap fer)
+
+- L'ordre es decideix al guió, no a la imatge: dalt→baix, esquerra→dreta.
+- Dins d'una vinyeta: primer el diàleg, després el pensament que provoca.
+- Pensament en bafarada de núvol; diàleg en bafarada rodona.
+- Si no se sap qui parla: «Personatge 1», «Personatge 2».
+- Canvi de pàgina: marge clarament més ample que la separació entre vinyetes.
+- Els números de pàgina els posa el muntatge, mai el model.
+
+## Cost i disciplina
+
+- Cada vinyeta és una imatge = crèdits. **Preguntar abans de generar.**
+- Es lliura el primer resultat; només es regenera si l'usuari ho demana.
+- Una prova = una vinyeta, no quatre.
+
+## Altres idiomes
+
+El procés no depèn de l'idioma: només cal una font amb els glifs (Comic Neue
+cobreix llatí i grec bàsic; per a ciríl·lic, àrab, CJK o devanagari cal una font
+Noto). En àrab o hebreu, a més, l'ordre de les bafarades s'inverteix i cal
+`arabic_reshaper` + `python-bidi`.
+
+## Repartiment amb el Taller
+
+La guia viu al repo <https://github.com/aph59/comic-aula-catala> (públic). Per
+passar-la a un agent sense accés a GitHub: zip amb `guia-para-el-agente/SKILL.md`,
+`scripts/`, `docs/`, `ejemplos/` i la font a `fonts/`; es descomprimeix i es copia
+la guia a les skills de l'agent.
+
+## Errors ja comesos
+
+- Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
+- Dibuixar la cua com un triangle amb contorn: la línia travessa la bafarada.
+- Bafarada petita per escriure-hi a mà: cal fer-la més gran que la de text.
+- Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
