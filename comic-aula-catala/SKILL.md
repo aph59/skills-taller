@@ -107,20 +107,36 @@ amb el commit i una línia literal del fitxer. El zip només si l'altre agent no
 xarxa cap a GitHub, i llavors l'usuari l'ha d'**adjuntar o reenviar**: «copiar» un
 fitxer al Telegram copia el nom, no el fitxer.
 
-## Mesurar el resultat (`check_margins.py`)
+## Mesurar el resultat (dues eines)
 
-A `scripts/check_margins.py`. Genera cinc casos de referència, munta les
-bafarades i mesura el **marge mínim real** entre la lletra i el contorn (px).
-Depèn de `pillow`, `numpy` i `scipy`: si falten, venv propi.
+Totes dues necessiten `pillow`, `numpy` i `scipy` (venv propi si falten).
+
+**`scripts/check_clearance.py` — la viñeta real.** Munta dues vegades (amb text i
+sense), compara amb la viñeta original i dona el marge mínim de cada globo.
+És l'eina per a un muntatge concret:
+
+```
+python3 scripts/check_clearance.py vinyeta.png spec.json [comic_panel.py]
+```
+
+El mínim ha de superar ~0,8 × `pad` (22 px amb el `pad` de 28). Si no, la caixa
+és petita per a aquest text.
+
+**`scripts/check_margins.py` — cinc casos sintètics.** Serveix per comparar
+versions del script entre màquines, no per validar una viñeta. Genera els casos,
+els mesura i diu la font que fa servir:
 
 ```
 python3 scripts/check_margins.py [ruta/comic_panel.py]
 ```
 
 Xifres de referència amb Comic Neue: redondo 485×220 ≈ 49 px · 505×275 ≈ 49 ·
-585×315 ≈ 51 · nube 485×220 ≈ 70 · nube 350×170 ≈ 38. Si no quadren, mirar la
-font que anuncia la capçalera: amb DejaVu els talls de línia canvien i amb ells
-el cos elegit.
+585×315 ≈ 51 · nube 485×220 ≈ 70 · nube 350×170 ≈ 38.
+
+Per què dues: sobre una viñeta real la tinta del dibuix es fon amb el contorn del
+globo i el mètode de components connexes («la major és el contorn») deixa de
+valer. Per això `check_margins` només mesura les seves làmines sintètiques i la
+viñeta real es mesura amb el doble render.
 
 ## Errors ja comesos
 

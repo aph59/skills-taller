@@ -45,10 +45,15 @@ MIN_SIZE = 14
 
 
 def resolve_font(spec):
-    if spec.get("font"):
-        return spec["font"]
-    if os.environ.get("COMIC_FONT"):
-        return os.environ["COMIC_FONT"]
+    given = spec.get("font") or os.environ.get("COMIC_FONT")
+    if given:
+        if os.path.exists(given):
+            return given
+        # ruta relativa a la carpeta de la skill (p. ej. "fonts/ComicNeue-Bold.ttf")
+        alt = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", given))
+        if os.path.exists(alt):
+            return alt
+        print(f"Aviso: no encuentro '{given}'; se usa la fuente por defecto.", file=sys.stderr)
     for path in CANDIDATES:
         if os.path.exists(path):
             return os.path.normpath(path)
