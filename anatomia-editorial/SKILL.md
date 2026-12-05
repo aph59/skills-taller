@@ -45,10 +45,11 @@ plantillas híbridas que no sirven para ninguna de las dos.
    `pdfplumber`, con la receta de medición que describe la skill `pdf` (referencia
    `layout-measurement`). Cuerpos, márgenes y columnas se citan **en puntos,
    medidos**, nunca estimados. Comprueba antes con `python3 -c "import pypdf,
-   pdfplumber, pypdfium2"`: si falta alguno, crea un venv propio (`uv venv
-   ~/venvs/pdf && uv pip install pypdf pdfplumber pypdfium2`) y usa ese
-   intérprete. **No escribas rutas absolutas de otra máquina**: en el agente de
-   Hostinger es `/opt/data/venvs/pdf`, en el taller en la nube no existe.
+   pdfplumber, pypdfium2"`; si falta alguno, crea un venv propio y usa ese
+   intérprete. Con `uv`: `uv venv ~/venvs/pdf && uv pip install pypdf
+   pdfplumber pypdfium2`. Sin `uv`: `python3 -m venv ~/venvs/pdf &&
+   ~/venvs/pdf/bin/pip install pypdf pdfplumber pypdfium2`. **No escribas rutas
+   absolutas de otra máquina.**
 3. **Mapear el esqueleto** en una tabla: página → contenido → función. Portada,
    guardas, índice, cuerpo, conclusiones, referencias, créditos, contraportada.
 4. **Extraer la jerarquía de epígrafes** tal como aparece (`1.` → `A)` → `a)` →
@@ -59,7 +60,11 @@ plantillas híbridas que no sirven para ninguna de las dos.
 6. **Escribir tres piezas**: ficha de la obra, documento de la categoría con las
    reglas, y una plantilla/checklist rellenable.
 7. **Entregar**: repositorio en GitHub por categoría (docs + plantilla + skill),
-   skill instalada, y zip con las skills para el agente taller. Cierra con **lo
+   skill instalada, y para el agente taller **un texto con la URL del repo**, no un
+   zip: en Telegram «copiar» un archivo copia su nombre, así que el zip obliga al
+   usuario a adjuntarlo o reenviarlo. Pedir al otro agente verificación con pruebas
+   (skills instaladas, una línea textual y el commit). Detalle en la skill
+   `hermes-agent`, referencia `nous-cloud-workshop.md`. Cierra con **lo
    que le falta al original** (sin marcadores, metadatos con correo, sin licencia):
    eso es lo que un editor debe corregir al publicar.
 
@@ -78,6 +83,11 @@ plantillas híbridas que no sirven para ninguna de las dos.
 - **Un crédito por oficio**: ilustración, narración, actividades, diseño,
   impresión; y, en publicaciones editoriales, depósito legal, ciudad, año y licencia.
 - **Qué falta**: metadatos con nombre real, licencia declarada, marcadores.
+- **Quién manda en un trabajo académico**: la **guía vigente del departamento**.
+  Extensión, *abstract*, anexos, numeración y portada los fija cada departamento y
+  cambian con los años y con la dirección del trabajo; lo estudiado es observación
+  de dos obras, no norma. Pedir la guía antes de escribir y seguirla por encima de
+  cualquier plantilla.
 
 ## Pitfalls
 
