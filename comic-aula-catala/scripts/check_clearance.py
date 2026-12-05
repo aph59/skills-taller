@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Mide la holgura real del texto en una viñeta ya montada.
 
-    python3 check_clearance.py vinyeta_original.png spec.json [comic_panel.py]
+    python3 check_clearance.py vinyeta.png spec.json [comic_panel.py]
 
-Monta los bocadillos dos veces con `comic_panel.py` —con el texto y sin él— y
-compara ambas con la viñeta original:
+Monta los bocadillos con `comic_panel.py` tres veces:
 
-  * contorno del bocadillo = lo que cambia entre la original y la versión sin texto
-  * tinta del texto        = lo que cambia entre la versión sin texto y la que lo lleva
+  * sobre la viñeta, con el texto   → tinta de la letra
+  * sobre la viñeta, sin el texto   → referencia para aislar esa tinta
+  * sobre un lienzo plano, sin texto → solo el trazo del globo y la cola
 
-Así funciona sobre una viñeta real, donde la tinta del dibujo se confunde con
-el contorno del globo si se usan componentes conexas (para eso está
-`check_margins.py`, que usa casos sintéticos).
+El contorno **no** se deduce comparando con la viñeta: el relleno blanco y el
+fondo real lo contaminan (un cielo claro da un número y un bosque oscuro otro, y
+si la lámina ya trae bocadillos, el fantasma del viejo se cuela como contorno).
+Sacándolo de un lienzo plano, el resultado no depende del dibujo y coincide con
+`check_margins.py` dentro del píxel.
 
 El mínimo debería superar ~0,8 × pad (pad por defecto: 28 px). Si no, la caja
 es pequeña para ese texto.
@@ -60,14 +62,19 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         a = os.path.join(tmp, "con.png")
         b = os.path.join(tmp, "sin.png")
+        plano = os.path.join(tmp, "plano.png")
+        vacio = os.path.join(tmp, "vacio.png")
         render(script, panel, con_texto, a)
         render(script, panel, sin_texto, b)
-        orig = np.array(Image.open(panel).convert("L")).astype(np.int16)
+        Image.new("RGB", Image.open(panel).size, (128, 128, 128)).save(plano)
+        render(script, plano, sin_texto, vacio)
+
         con = np.array(Image.open(a).convert("L")).astype(np.int16)
         sin = np.array(Image.open(b).convert("L")).astype(np.int16)
+        vac = np.array(Image.open(vacio).convert("L")).astype(np.int16)
 
-    contorno = np.abs(sin - orig) > 40          # globo + cola añadidos
-    tinta = np.abs(con - sin) > 40              # texto
+    contorno = vac < 90                             # solo el trazo del globo y la cola
+    tinta = (con < 90) & (np.abs(con - sin) > 40)   # solo la letra
     if not tinta.any():
         print("no hay texto que medir")
         return
