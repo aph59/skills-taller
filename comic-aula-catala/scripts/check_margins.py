@@ -26,6 +26,8 @@ from scipy.ndimage import distance_transform_edt, label
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.environ.get(
     "COMIC_FONT", os.path.join(HERE, "..", "fonts", "ComicNeue-Bold.ttf"))
+if not os.path.exists(FONT):
+    FONT = None  # deja que comic_panel.py resuelva la suya
 TEXTO = "Hola! Sóc la Líria: l'àvia llegeix «El Tastaolletes» amb una pinya."
 
 CASOS = [
@@ -56,7 +58,8 @@ def margen(img_path):
 
 def main():
     script = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "comic_panel.py")
-    print(f"script: {script}\n")
+    print(f"script: {script}")
+    print(f"fuente: {FONT or 'la que resuelva comic_panel.py'}\n")
     print(f"{'caso':20s} {'caja':10s} {'máx.':>7s} {'margen mín.':>12s}")
     with tempfile.TemporaryDirectory() as tmp:
         base = os.path.join(tmp, "base.png")
@@ -64,11 +67,13 @@ def main():
         for nombre, caja, texto, forma, cuerpo in CASOS:
             tail = [[caja[0] + 200, caja[3] - 2], [caja[0] + 250, caja[3] - 2],
                     [caja[0] + 225, caja[3] + 150]]
-            spec = {"font": FONT, "size": cuerpo,
+            spec = {"size": cuerpo,
                     "bubbles": [{"box": caja, "tail": tail,
                                  "text": texto, "shape": forma}]}
             spec_path = os.path.join(tmp, "spec.json")
             out = os.path.join(tmp, "out.png")
+            if FONT:
+                spec["font"] = FONT
             with open(spec_path, "w", encoding="utf-8") as f:
                 json.dump(spec, f, ensure_ascii=False)
             r = subprocess.run([sys.executable, script, base, out, spec_path],
