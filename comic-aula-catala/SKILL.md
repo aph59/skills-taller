@@ -50,7 +50,18 @@ regenerar la imatge i a pagar-ne una altra.
    s'esborra: es torna a generar o es tapa en la composició. Mirar-la costa zero;
    descobrir-ho després d'haver muntat la pàgina, una imatge.
 5. **Bafarades amb `scripts/comic_panel.py`** (al repo). Text real amb Comic Neue
-   Bold; bafarada i cua pintades com una sola forma amb màscara.
+   Bold; bafarada i cua pintades com una sola forma amb màscara. El cos de lletra
+   **s'ajusta sol**: baixa fins que el bloc deixa 28 px fins al contorn real de la
+   forma (no del rectangle), i les línies es tallen al 92 % de l'ample interior per
+   no tocar els casquets. Ordre:
+
+   ```
+   python3 scripts/comic_panel.py vinyeta.png sortida.png spec.json
+   ```
+
+   `spec.json`: `{"size": 44, "bubbles": [{"box": [x0,y0,x1,y1],
+   "tail": [[x,y],[x,y],[punta]], "text": "…", "shape": "round"|"cloud"}]}`.
+   Sense `text` deixa la bafarada buida (fitxa de l'alumne).
 6. **Muntatge de pàgina** a 300 dpi, A4 210 × 297 mm, marges de 15 mm. Un quart de
    pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
    no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
@@ -83,15 +94,20 @@ Noto). En àrab o hebreu, a més, l'ordre de les bafarades s'inverteix i cal
 
 ## Repartiment amb el Taller
 
-La guia viu al repo <https://github.com/aph59/comic-aula-catala> (públic). Per
-passar-la a un agent sense accés a GitHub: zip amb `guia-para-el-agente/SKILL.md`,
-`scripts/`, `docs/`, `ejemplos/` i la font a `fonts/`; es descomprimeix i es copia
-la guia a les skills de l'agent.
+La guia viu al repo <https://github.com/aph59/comic-aula-catala> i les quatre skills
+juntes a <https://github.com/aph59/skills-taller>. Vía preferent: un **text** amb la
+URL i la carpeta de destinació (`/workspace/hermes/skills/`), i demanar verificació
+amb el commit i una línia literal del fitxer. El zip només si l'altre agent no té
+xarxa cap a GitHub, i llavors l'usuari l'ha d'**adjuntar o reenviar**: «copiar» un
+fitxer al Telegram copia el nom, no el fitxer.
 
 ## Errors ja comesos
 
 - Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
 - Dibuixar la cua com un triangle amb contorn: la línia travessa la bafarada.
-- **Bafarada de núvol**: amb els bultos sols no tanca i el contorn es cola per dins. Cal un **núcleo sòlid** i els bultos al voltant (ja resolt a l'script).
+- **Bafarada de núvol**: amb els bonys sols no tanca i el contorn es cola per dins.
+  Cal un **nucli sòlid** i els bonys al voltant (ja resolt a l'script).
 - Bafarada petita per escriure-hi a mà: cal fer-la més gran que la de text.
+- Si el text surt molt petit, la culpa és de la caixa, no del relleno: engrandir
+  la bafarada abans de tocar el `pad` (28 px per defecte).
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
