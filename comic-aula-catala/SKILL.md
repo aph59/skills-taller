@@ -44,8 +44,12 @@ regenerar la imatge i a pagar-ne una altra.
 
 ## Flux
 
-1. **Tria el fragment**: 2–3 frases, una acció visible, com a molt dos personatges.
-   No cal començar pel principi del relat.
+1. **Tria el fragment**: 2–3 frases, una acció visible. Mirar abans les vinyetes ja
+   fetes del mateix relat: **una escena ja dibuixada no es repeteix**, ni canviant-ne
+   el text. Si l'usuari en demana diverses, que no s'assemblin entre elles: lloc,
+   acció i personatges diferents. La regla dels dos personatges és un consell de
+   llegibilitat, no un límit: si l'escena és un corro, una festa o una fugida, es
+   dibuixen tots els que hi surten.
 2. **Guió en text** abans de dibuixar: escena, qui parla, qui pensa, text exacte de
    cada bafarada. S'aprova aquí, que és gratis.
 3. **Fitxa de personatges**: 3–4 trets distintius repetits a cada prompt. Amb dibuix
@@ -181,6 +185,10 @@ trazo, no de comparar amb la viñeta, que era el que donava 0,0 px.
 
 ## Errors ja comesos
 
+- **Repetir una escena ja dibuixada** quan es demanen diverses vinyetes, o escollir
+  sempre el moment més còmode en lloc del que demana l'encàrrec.
+- **Convertir el consell dels dos personatges en un veto**: un corro de Lirias, una
+  festa o una fugida necessiten tots els personatges, encara que quedin petits.
 - **Retallar les cames** per fer lloc a les bafarades, o encarregar un pla de mig cos
   sense dir-ho. Va passar a la prova del pi: el Grobic sortia tallat a les cuixes i
   l'hada mitja fora del marc per la dreta. Regla nova: cos sencer, sempre.
